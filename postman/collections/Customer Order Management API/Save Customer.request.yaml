@@ -1,0 +1,18 @@
+$kind: http-request
+url: http://127.0.0.1:8000/api/customers
+method: POST
+headers:
+  Content-Type: application/json
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\":\"andi Sugandda\",\r
+
+    \    \"email\": \"andi@gmail.com\",\r
+
+    \    \"city\": \"surabaya\"\r
+
+    }"
+order: 2000

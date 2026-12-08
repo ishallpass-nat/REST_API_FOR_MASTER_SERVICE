@@ -10,7 +10,7 @@ class Customer extends Model
     protected $fillable = [
         'name',
         'email',
-        'city',
+        'city'
 
     ];
     public function orders(): HasMany{

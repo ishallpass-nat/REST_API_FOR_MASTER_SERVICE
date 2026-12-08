@@ -1,4 +1,4 @@
-@extends("layouts.app")
+@extends("layouts.admin")
 @section("content")
 <div class="row mt-5">
     <div class="col-lg-12 d-flex justify-content-end">
@@ -7,8 +7,8 @@
 </div>
 <div class="row">
     <div class="col-lg-12">
-        <h1>Edit ORder Data</h1>
-            <form action="{{ route('orders.store', $order->id) }}" method="POST">
+        <h1>Edit Order Data</h1>
+            <form action="{{ route('orders.update', $order->id) }}" method="POST">
                 @csrf
                 @method("PUT")
                 @include('orders._form')

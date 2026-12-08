@@ -8,8 +8,8 @@ use App\Http\Requests\CustomerRequest;
 class CustomerController extends Controller
 {
       public function index(){
-        $customers = Customer::paginate(1);
-        return view("customers.index", ["customers" => $customers]);
+
+        return view("customers.index");
     }
     public function create(){
         return view("customers.create");

@@ -1,17 +1,16 @@
 
-<div class="mb-3">
-    <label for="name" class="form-label">Order Name</label>
-<select name="customer_id" id="customer_id" class="form-select" aria-label="Default select example">
-        <option value="">Pilih Customer</option>
-        @foreach($customers as $customer)
-            <option value="{{ $customer->id }}"
-            {{ old('customer_id', $order->customer_id ?? "") == $customer->id ? 'selected' : '' }}>
-                {{ $customer->name }} - {{ $customer->email }}
-            </option>
-        @endforeach
-    </select>
-</div>
-@error('customer_id')
+    <div class="mb-3">
+        <label for="name" class="form-label">Customer Name</label>
+    <select name="customer_id" id="customer_id" class="form-select" aria-label="Default select example">
+            <option value="">Pilih Customer</option>
+            @foreach($customers as $customer)
+                <option value="{{ $customer->id }}">
+                    {{ $customer->name }} - {{ $customer->email }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+    @error('status')
         <div class="alert alert-danger">  
             {{ $message }}
         </div>
@@ -26,7 +25,28 @@
         {{ $message }}
     </div>
 @enderror
-    
+
+<!-- service name-->
+
+    <div class="mb-3">
+        <label for="name" class="form-label">Service Name</label>
+    <select name="service_id" id="service_id" class="form-select" aria-label="Default select example">
+            <option value="">Pilih Service</option>
+            @foreach($services as $service)
+                <option value="{{ $service->id }}">
+                    {{ $service->name }} - {{ $service->price }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+    @error('status')
+        <div class="alert alert-danger">  
+            {{ $message }}
+        </div>
+    @enderror
+
+<!-- service name -->
+
     <div class="mb-3">
         <label for="order_date" class="form-label">Order Date</label>
         <input type="date" class="form-control" id="order_date" value="{{ old('order_date', $order->order_date  ?? '') }}" name="order_date">
@@ -64,3 +84,4 @@
             {{ $message }}
         </div>
     @enderror
+
